@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Contact Manager</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="app-body">
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                📇 Contact Manager
+            </div>
+
+            <nav class="menu">
+                <a asp-controller="Home" asp-action="Index" class="menu-item">
+                    🏠 Dashboard
+                </a>
+
+                <a asp-controller="Contacts" asp-action="Index" class="menu-item">
+                    👥 Contacts
+                </a>
+
+                <a asp-controller="Contacts" asp-action="Create" class="menu-item">
+                    ➕ Add Contact
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN AREA -->
+        <div class="main-area">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <h5 class="mb-0">@ViewData["Title"]</h5>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="content">
+                @RenderBody()
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+                © 2025 Contact Manager • ASP.NET MVC Project
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
